@@ -15,13 +15,26 @@
   }
 
   function applyLanguage(lang) {
-    var dict = window.I18N[lang];
+    var dict = window.I18N && window.I18N[lang];
     if (!dict) return;
 
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-i18n");
-      if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+      if (typeof dict[key] !== "string") continue;
+      if (key === "hero.line2") {
+        // The sole formatted translation contains one trusted emphasis span.
+        var parts = /^(.*)<em>([^<]*)<\/em>$/.exec(dict[key]);
+        if (parts) {
+          var em = document.createElement("em");
+          em.textContent = parts[2];
+          nodes[i].replaceChildren(document.createTextNode(parts[1]), em);
+        } else {
+          nodes[i].textContent = dict[key];
+        }
+      } else {
+        nodes[i].textContent = dict[key];
+      }
     }
 
     var meta = document.querySelector('meta[name="description"]');
@@ -54,24 +67,42 @@
   // ————— mobile menu —————
   var menuBtn = document.getElementById("menu-btn");
   var siteNav = document.querySelector(".site-nav");
+  // Must match the max-width of the collapsed-navigation media query in styles.css.
+  var NAV_BREAKPOINT = "(max-width: 1080px)";
   if (menuBtn && siteNav) {
-    menuBtn.addEventListener("click", function () {
-      var open = siteNav.classList.toggle("open");
+    var collapsed = window.matchMedia(NAV_BREAKPOINT);
+
+    var setMenu = function (open) {
+      siteNav.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    menuBtn.addEventListener("click", function () {
+      var open = !siteNav.classList.contains("open");
+      setMenu(open);
+      if (open) {
+        var first = siteNav.querySelector(".nav-link");
+        if (first) first.focus();
+      }
     });
     siteNav.addEventListener("click", function (e) {
-      if (e.target.closest(".nav-link")) {
-        siteNav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
+      if (e.target.closest(".nav-link")) setMenu(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !menuBtn.contains(e.target)) {
+        setMenu(false);
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && siteNav.classList.contains("open")) {
-        siteNav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
+        setMenu(false);
         menuBtn.focus();
       }
     });
+    // Leaving the collapsed layout (e.g. rotating a tablet) must not keep a stale open state.
+    var onLayoutChange = function () { if (!collapsed.matches) setMenu(false); };
+    if (collapsed.addEventListener) collapsed.addEventListener("change", onLayoutChange);
+    else if (collapsed.addListener) collapsed.addListener(onLayoutChange);
   }
 
   // ————— scroll-spy —————
@@ -92,7 +123,7 @@
 
   // ————— reveal on scroll —————
   var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -102,11 +133,14 @@
       });
     }, { threshold: 0.12 });
     revealEls.forEach(function (el) { revealer.observe(el); });
+    document.documentElement.classList.add("reveal-ready");
   } else {
     revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
   // ————— init —————
-  document.getElementById("year").textContent = String(new Date().getFullYear());
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
   applyLanguage(detectInitialLanguage());
+  document.documentElement.classList.add("js-ready");
 })();

@@ -19,7 +19,7 @@
         <span class="brand-mark" aria-hidden="true">A—</span>
         <span class="brand-name">Altynbekova&nbsp;Aruzhan</span>
       </a>
-      <nav class="site-nav" aria-label="Sections">
+      <nav class="site-nav" id="site-nav" data-i18n-aria="a11y.sections" aria-label="Sections">
         <ul class="nav-list" id="nav-list">
           <li><a class="nav-link" href="#intro" data-i18n="nav.intro">Intro</a></li>
           <li><a class="nav-link" href="#education" data-i18n="nav.education">Education</a></li>
@@ -32,14 +32,14 @@
         </ul>
       </nav>
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.language" aria-label="Language">
           <button type="button" class="lang-btn" data-testid="lang-kk" data-lang="kk" data-i18n-aria="a11y.langKk" aria-label="Қазақша">KK</button>
           <button type="button" class="lang-btn" data-testid="lang-ru" data-lang="ru" data-i18n-aria="a11y.langRu" aria-label="Русский">RU</button>
           <button type="button" class="lang-btn" data-testid="lang-en" data-lang="en" data-i18n-aria="a11y.langEn" aria-label="English">EN</button>
         </div>
-        <button type="button" class="menu-btn" data-testid="menu" id="menu-btn" aria-expanded="false" aria-controls="nav-list">
+        <button type="button" class="menu-btn" data-testid="menu" id="menu-btn" aria-expanded="false" aria-controls="site-nav">
           <span class="menu-lines" aria-hidden="true"></span>
-          <span data-i18n="a11y.menu">Menu</span>
+          <span class="menu-label" data-i18n="a11y.menu">Menu</span>
         </button>
       </div>
     </div>
@@ -154,6 +154,7 @@
                 <h3 class="card-title">Smart Campus Room Checker</h3>
                 <p class="card-desc" data-i18n="projects.p1">Software engineering project for checking campus room availability — with input validation and testing as first-class parts of the work.</p>
                 <p class="card-tags"><span data-i18n="tags.software">Software engineering</span> · <span data-i18n="tags.validation">Validation</span> · <span data-i18n="tags.testing">Testing</span></p>
+                <p class="card-status"><span data-i18n="status.label">Status</span>: <span data-i18n="status.completed">Completed</span></p>
               </div>
             </article>
             <article class="card reveal">
@@ -162,6 +163,7 @@
                 <h3 class="card-title">AutoShop</h3>
                 <p class="card-desc" data-i18n="projects.p2">Full-stack online shop with product filters and purchase history — an exercise in data that flows end to end.</p>
                 <p class="card-tags"><span data-i18n="tags.fullstack">Full-stack development</span> · <span data-i18n="tags.filters">Product filters</span> · <span data-i18n="tags.history">Purchase history</span></p>
+                <p class="card-status"><span data-i18n="status.label">Status</span>: <span data-i18n="status.completed">Completed</span></p>
               </div>
             </article>
             <article class="card reveal">
@@ -170,6 +172,7 @@
                 <h3 class="card-title">Favorites Navigator</h3>
                 <p class="card-desc" data-i18n="projects.p3">Swift and UIKit application for browsing a personal movie favorites collection.</p>
                 <p class="card-tags"><span data-i18n="tags.swift">Swift</span> · <span data-i18n="tags.uikit">UIKit</span> · <span data-i18n="tags.ios">iOS</span></p>
+                <p class="card-status"><span data-i18n="status.label">Status</span>: <span data-i18n="status.completed">Completed</span></p>
               </div>
             </article>
             <article class="card reveal">
@@ -178,6 +181,7 @@
                 <h3 class="card-title">Lucy Bloom</h3>
                 <p class="card-desc" data-i18n="projects.p4">Collaborative AI fashion creative concept developed during SOUL CAMP — exploring how AI tools extend a human creative vision.</p>
                 <p class="card-tags"><span data-i18n="tags.ai">AI creative</span> · <span data-i18n="tags.fashion">Fashion concept</span> · <span data-i18n="tags.collab">Collaboration</span></p>
+                <p class="card-status"><span data-i18n="status.label">Status</span>: <span data-i18n="status.concept">Completed concept</span></p>
               </div>
             </article>
             <article class="card reveal">
@@ -186,6 +190,7 @@
                 <h3 class="card-title">Valerie</h3>
                 <p class="card-desc" data-i18n="projects.p5">Unofficial AI cinematic concept inspired by the aesthetic of GTA VI — a fan-made study in style, not affiliated with Rockstar Games.</p>
                 <p class="card-tags"><span data-i18n="tags.ai">AI creative</span> · <span data-i18n="tags.cinema">Cinematic concept</span></p>
+                <p class="card-status"><span data-i18n="status.label">Status</span>: <span data-i18n="status.concept">Completed concept</span></p>
               </div>
             </article>
           </div>
@@ -218,7 +223,14 @@
         </div>
         <div class="section-body">
           <p class="body-lede" data-i18n="contact.lede">Want to reach out?</p>
-          <p data-i18n="contact.pending">A public contact channel is being chosen and will appear here before launch. Until then, this space is intentionally empty rather than filled with a guessed address.</p>
+          <p data-i18n="contact.body">The public contact channel for this site is my GitHub profile, where my code and projects are published.</p>
+          <p class="contact-link-wrap">
+            <a class="contact-link" href="https://github.com/Altynbekoova" target="_blank" rel="me noopener noreferrer">
+              <span>github.com/Altynbekoova</span>
+              <span aria-hidden="true">&rarr;</span>
+              <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </div>
     </section>
@@ -235,6 +247,7 @@
             <li data-i18n="privacy.p1">This site has no backend, no authentication and no analytics — nothing you do here is sent anywhere.</li>
             <li data-i18n="privacy.p2">The only stored preference is your chosen language, kept in your browser's local storage on your device. Clearing browser data removes it.</li>
             <li data-i18n="privacy.p3">No cookies are used and no unnecessary personal data is collected. Public pages describe studies, projects and activities only.</li>
+            <li data-i18n="privacy.p4">Never published here: personal phone number, personal email address, home address or dormitory room, national ID number (IIN), documents, transcripts and grades, family members' details, and private social media accounts.</li>
           </ul>
         </div>
       </div>
@@ -244,7 +257,7 @@
   <footer class="site-footer">
     <div class="shell footer-bar">
       <p>© <span id="year">2026</span> Altynbekova Aruzhan</p>
-      <p data-i18n="footer.built">Designed and built by hand — HTML, CSS and vanilla JavaScript.</p>
+      <p data-i18n="footer.built">Built with AI assistance — HTML, CSS and vanilla JavaScript.</p>
       <a class="footer-link" href="#privacy" data-i18n="nav.privacy">Privacy</a>
     </div>
   </footer>

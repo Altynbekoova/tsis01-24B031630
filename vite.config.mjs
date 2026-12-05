@@ -11,5 +11,8 @@ export default defineConfig({
   server: {
     port: 5173,
     open: false,
+    // Allow only the Vercel Sandbox preview subdomains (used by v0) in addition
+    // to Vite's default localhost names. Host validation stays enabled.
+    allowedHosts: [".vercel.run"],
   },
 });

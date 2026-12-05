@@ -3,10 +3,10 @@
 **Aruzhan — Where Technology Meets Creativity**
 An original multilingual personal portfolio (Kazakh, Russian, English) built
 with semantic HTML, CSS and vanilla JavaScript. Static only — no backend, no
-database, no frameworks. Hosted on InfinityFree over HTTPS.
+database, no frameworks. Intended for InfinityFree over HTTPS.
 
-Status: **implementation stage** — first usable version of the site exists in
-`src/`. Not yet deployed; no tests claimed as passed.
+Status: **quality improvement stage** — the site is implemented in `src/`.
+Browser checks from v0 are documented in `docs/04_testing.md`; deployment and real-user testing remain pending.
 
 ## Student
 
@@ -19,7 +19,7 @@ Status: **implementation stage** — first usable version of the site exists in
 ## Links
 
 - Live site: *pending — not deployed yet*
-- Repository: this repository (private or public per instructor guidance)
+- Repository: public GitHub repository: https://github.com/Altynbekoova/tsis01-24B031630
 - Host: InfinityFree (static hosting, HTTPS) — *pending setup*
 
 ## Scope
@@ -36,7 +36,7 @@ for the privacy rules.
 
 Static site, no build step needed for deployment:
 
-- **Open directly:** open `src/index.html` in any browser.
+- **Static preview:** run `python3 -m http.server 8000 --directory src` from the repository root, then open `http://localhost:8000`. JavaScript modules require a web server.
 - **Dev preview (optional):** `npm install` then `npm run dev` — starts a
   local Vite server on port 5173. Vite is a development-only tool; the site
   itself has zero runtime dependencies.

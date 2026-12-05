@@ -9,8 +9,7 @@ code review and testing checklists, but must never invent personal facts.
 
 ## Commands
 
-The website is dependency-free — opening `src/index.html` in a browser is
-enough. Optional dev preview: `npm install` (dev tooling only) then
+The website is dependency-free — serve `src/` over HTTP for local preview (`python3 -m http.server 8000 --directory src`); do not rely on opening a file:// URL because JavaScript modules require a server. Optional dev preview: `npm install` (dev tooling only) then
 `npm run dev` for a local Vite server. Deployment: upload the contents of
 `src/` to InfinityFree `htdocs/` over its HTTPS file manager.
 
