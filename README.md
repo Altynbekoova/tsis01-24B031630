@@ -5,7 +5,8 @@ An original multilingual personal portfolio (Kazakh, Russian, English) built
 with semantic HTML, CSS and vanilla JavaScript. Static only — no backend, no
 database, no frameworks. Hosted on InfinityFree over HTTPS.
 
-Status: **planning and design stage**. The website is not implemented yet.
+Status: **implementation stage** — first usable version of the site exists in
+`src/`. Not yet deployed; no tests claimed as passed.
 
 ## Student
 
@@ -33,18 +34,24 @@ for the privacy rules.
 
 ## How to run
 
-Not applicable yet — there is no website code. Once implemented, running the
-site will mean opening `src/index.html` in a browser or uploading `src/` to
-the host; no build step or dependency install will be required.
+Static site, no build step needed for deployment:
+
+- **Open directly:** open `src/index.html` in any browser.
+- **Dev preview (optional):** `npm install` then `npm run dev` — starts a
+  local Vite server on port 5173. Vite is a development-only tool; the site
+  itself has zero runtime dependencies.
+- **Deploy:** upload the *contents* of `src/` to InfinityFree `htdocs/`.
+  All asset references are relative, so no further changes are needed.
 
 ## Repository map
 
 ```
 docs/          assignment documents 01–08 + requirements/tests CSVs
 docs/diagrams/ Mermaid sources: sitemap, wireframes, sequence, components
-src/           website files (planned: index.html, css/, js/, assets/)
+docs/evidence/ implementation snapshots and check records
+src/           the website: index.html, css/, js/, assets/
 submission/    deliverables for upload (report, AI evidence, presentation)
-ai/            AI-assistant exchange logs (added when they happen)
+ai/            AI-assistant exchange logs
 ```
 
 > This repository is public. Never commit passwords, tokens, test logins or private data.

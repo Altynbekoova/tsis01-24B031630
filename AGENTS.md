@@ -9,10 +9,10 @@ code review and testing checklists, but must never invent personal facts.
 
 ## Commands
 
-Planning stage — no build tooling by design. No install, build or test
-commands exist or should be added. When the website exists, running it will
-be: open `src/index.html` in a browser. Deployment will be: upload `src/`
-contents to InfinityFree `htdocs/` over its HTTPS file manager.
+The website is dependency-free — opening `src/index.html` in a browser is
+enough. Optional dev preview: `npm install` (dev tooling only) then
+`npm run dev` for a local Vite server. Deployment: upload the contents of
+`src/` to InfinityFree `htdocs/` over its HTTPS file manager.
 
 ## Conventions
 
