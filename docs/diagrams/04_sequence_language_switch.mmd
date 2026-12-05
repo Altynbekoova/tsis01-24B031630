@@ -1,0 +1,23 @@
+%% Sequence — visitor switches language (FR-05 / FR-06, AC-03 / AC-04)
+sequenceDiagram
+    actor V as Visitor
+    participant UI as index.html (DOM)
+    participant LS as Language switcher buttons
+    participant I18N as i18n.js (dictionaries kk/ru/en)
+    participant ST as localStorage ("site-lang")
+
+    V->>UI: opens site
+    UI->>ST: read "site-lang"
+    alt saved language exists
+        ST-->>I18N: saved code (e.g. "ru")
+    else first visit
+        I18N->>I18N: browser language if kk/ru/en, else English
+    end
+    I18N-->>UI: apply texts to all data-i18n elements
+
+    V->>LS: clicks a language button
+    LS->>I18N: setLanguage(code)
+    I18N->>ST: save chosen code
+    I18N-->>UI: replace texts of all data-i18n elements
+    UI-->>V: section text in chosen language, scroll position kept (no reload)
+    Note over UI: document.documentElement.lang is updated for screen readers

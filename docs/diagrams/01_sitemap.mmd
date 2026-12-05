@@ -1,0 +1,25 @@
+%% Sitemap — single-page portfolio with eight anchored sections
+flowchart TD
+    Visitor([Visitor]) --> Home["index.html — Aruzhan: Where Technology Meets Creativity"]
+    Home --> Nav["Fixed header: site title · section links · language switcher"]
+
+    Nav --> Intro["01 · Intro — who, what, interests"]
+    Nav --> Education["02 · Education — KBTU, Information Systems"]
+    Nav --> Subjects["03 · Subjects — studied subjects grouped"]
+    Nav --> Activities["04 · Activities — verified activities"]
+    Nav --> Projects["05 · Projects — project cards"]
+    Nav --> Plans["06 · Plans — study and skill plans"]
+    Nav --> Contact["07 · Contact — one chosen public channel"]
+    Nav --> Privacy["08 · Privacy — data policy"]
+
+    Footer["Footer"] --> Privacy
+    Footer --> Contact
+
+    Switcher["Language switcher: Қазақша / Русский / English"] -.-> Intro
+    Switcher -.-> Education
+    Switcher -.-> Subjects
+    Switcher -.-> Activities
+    Switcher -.-> Projects
+    Switcher -.-> Plans
+    Switcher -.-> Contact
+    Switcher -.-> Privacy

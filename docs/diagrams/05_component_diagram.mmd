@@ -1,0 +1,26 @@
+%% Component diagram — static site structure, no backend
+flowchart LR
+    subgraph Browser["Visitor's browser"]
+        HTML["index.html<br/>semantic page: 8 sections"]
+        CSS["css/styles.css<br/>design tokens + layout"]
+        I18N["js/i18n.js<br/>kk / ru / en dictionaries"]
+        MAIN["js/main.js<br/>nav + scroll + reduced-motion"]
+        LS["localStorage<br/>site-lang = kk|ru|en"]
+    end
+
+    subgraph Src["src/ (repository)"]
+        ASSETS["assets/<br/>own images, icons"]
+    end
+
+    subgraph Hosting["InfinityFree (HTTPS)"]
+        STATIC["Static file server<br/>plain files, no backend"]
+    end
+
+    HTML --> CSS
+    HTML --> I18N
+    HTML --> MAIN
+    MAIN --> I18N
+    I18N <--> LS
+    HTML --> ASSETS
+
+    Browser -- "HTTPS GET static files" --> STATIC
