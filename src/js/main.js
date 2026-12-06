@@ -17,6 +17,11 @@
   function applyLanguage(lang) {
     var dict = window.I18N && window.I18N[lang];
     if (!dict) return;
+    // Keep the current section at the same viewport offset as translated text reflows.
+    var anchor = Array.from(document.querySelectorAll('main section')).reverse().find(function (el) {
+      return el.getBoundingClientRect().top <= 160;
+    });
+    var anchorOffset = anchor ? anchor.getBoundingClientRect().top : 0;
 
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {
@@ -44,8 +49,18 @@
       var k = el.getAttribute("data-i18n-aria");
       if (dict[k] !== undefined) el.setAttribute("aria-label", dict[k]);
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.alt = dict[el.getAttribute('data-i18n-alt')] || '';
+    });
+    var caption = document.getElementById('image-caption');
+    var fullImage = document.getElementById('image-full');
+    if (caption && caption.dataset.key) {
+      caption.textContent = dict[caption.dataset.key];
+      fullImage.alt = caption.textContent;
+    }
 
     document.documentElement.lang = lang;
+    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - anchorOffset, behavior: 'instant' });
 
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
@@ -63,6 +78,35 @@
       if (LANGS.indexOf(lang) !== -1) applyLanguage(lang);
     });
   });
+
+  // Native dialog provides focus containment and Escape-to-close. No external media requests.
+  var imageDialog = document.getElementById('image-dialog');
+  var imageTrigger = null;
+  document.querySelectorAll('.image-open').forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (!imageDialog || typeof imageDialog.showModal !== 'function') {
+        window.location.href = button.dataset.full;
+        return;
+      }
+      imageTrigger = button;
+      var image = document.getElementById('image-full');
+      var caption = document.getElementById('image-caption');
+      caption.dataset.key = button.dataset.caption;
+      caption.textContent = window.I18N[document.documentElement.lang][button.dataset.caption];
+      image.src = button.dataset.full;
+      image.alt = caption.textContent;
+      imageDialog.showModal();
+      document.body.classList.add('image-viewing');
+    });
+  });
+  if (imageDialog) {
+    document.getElementById('image-close').addEventListener('click', function () { imageDialog.close(); });
+    imageDialog.addEventListener('click', function (event) { if (event.target === imageDialog) imageDialog.close(); });
+    imageDialog.addEventListener('close', function () {
+      document.body.classList.remove('image-viewing');
+      if (imageTrigger) imageTrigger.focus({ preventScroll: true });
+    });
+  }
 
   // ————— mobile menu —————
   var menuBtn = document.getElementById("menu-btn");
