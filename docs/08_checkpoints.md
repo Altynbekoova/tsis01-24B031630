@@ -6,11 +6,11 @@ The following table summarizes the project materials prepared for teacher superv
 
 | Checkpoint | Prepared materials | Project readiness | Teacher feedback |
 |---|---|---|---|
-| 1. Requirements | Project scope, functional and non-functional requirements, user stories, acceptance criteria and privacy classification. | Completed | Not recorded |
-| 2. Design | Sitemap, desktop and mobile wireframes, sequence diagram, component diagram and architectural decisions. | Completed | Not recorded |
-| 3. Prototype | Functional multilingual portfolio website and GitHub implementation history. | Completed | Not recorded |
-| 4. Quality | Automated testing, manual user testing, regression evidence and AI review decisions. | Completed | Not recorded |
-| 5. Launch | Public InfinityFree website, HTTPS verification and deployment evidence. | Completed | Not recorded |
+| 1. Requirements | Project scope, functional and non-functional requirements, user stories, acceptance criteria and privacy classification. | Materials prepared | Not recorded |
+| 2. Design | Sitemap, desktop and mobile wireframes, sequence diagram, component diagram and architectural decisions. | Materials prepared | Not recorded |
+| 3. Prototype | Functional multilingual portfolio website and GitHub implementation history. | Materials prepared | Not recorded |
+| 4. Quality | Automated testing, manual user testing, regression evidence and AI review decisions. | Materials prepared | Not recorded |
+| 5. Launch | Public InfinityFree website, HTTPS verification and deployment evidence. | Materials prepared | Not recorded |
 
 ## Project Evidence
 

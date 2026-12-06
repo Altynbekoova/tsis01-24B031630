@@ -1,4 +1,4 @@
-# Image sources and licenses - current review edition
+# Image Sources and Licenses
 
 Eleven actual supplied/local image files are used: ten project captures/creative frames and the metadata-free author portrait. No substitute stock image or generated screenshot was added. docs/asset-manifest.json records filenames, output paths, dimensions, processing and hashes.
 
