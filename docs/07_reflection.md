@@ -1,10 +1,19 @@
-# Reflection (400-600 words)
+# Reflection
 
-## From first prompt to launch
+This project was developed as a multilingual personal portfolio website for my Software Engineering TSIS assignment. My objective was to create a professional digital portfolio presenting my education, academic projects, creative interests, achievements and future career plans. I wanted the website to reflect both my technical background and my interest in design rather than simply reproduce a standard portfolio template.
 
-## What I verified
+The website was implemented using semantic HTML, CSS and vanilla JavaScript. I selected a static architecture because the project did not require authentication, a database or complex server-side functionality. The website contains eight content sections and supports Kazakh, Russian and English. Local storage preserves the selected language preference. This architecture reduces deployment complexity and makes the application easier to maintain.
 
-## Remaining limitations
+Throughout the development process, I used Bolt.new, v0, ChatGPT and Codex. Bolt supported initial planning and implementation, while v0 contributed to responsive design evaluation, testing and debugging. ChatGPT and Codex supported further development, refactoring, personalization and documentation. When the free usage limits of some platforms were reached, I continued development using alternative tools. This experience demonstrated the importance of maintaining project continuity and preserving source files independently of individual AI platforms.
 
-## Next improvement
+One of the most significant improvements was personalizing the website content. I replaced the original hero image with my own photograph, refined the education section and added information about my academic and creative projects. Image metadata was removed to reduce privacy risks. Project descriptions and status labels were differentiated to represent completed academic work, creative concepts and interface studies accurately.
 
+Testing was an important part of the development process. Automated browser and static checks evaluated language switching, responsive layouts, navigation, image references, requirements traceability and JavaScript functionality. I also conducted manual desktop testing and received feedback from an independent participant who tested the published website on a smartphone. The participant reported that the tested functionality worked correctly and did not identify usability problems.
+
+During production testing, an outdated photograph caption and browser console errors were observed. Subsequent testing in an incognito session displayed the correct caption in all three languages without visible red console errors. Browser caching and extensions were considered possible contributing factors, although the exact cause was not conclusively established. This experience reinforced the importance of testing the deployed application rather than relying exclusively on local development results.
+
+The website was successfully published using InfinityFree and is accessible at https://aruzhan-portfolio.nfy.fyi/. GitHub was used to preserve version history and document meaningful implementation changes. The project also required structured requirements, acceptance criteria, testing evidence, architectural diagrams and AI review records. These deliverables helped connect implementation decisions with measurable requirements.
+
+The AI review demonstrated that generated recommendations should not be accepted automatically. Some suggestions improved privacy, documentation and code quality, while others required modification or rejection based on project needs.
+
+Overall, this assignment strengthened my understanding of the complete software engineering lifecycle, from requirements analysis to deployment and evaluation. I learned that AI can accelerate development, but it cannot replace human responsibility, critical evaluation or genuine testing. In future projects, I would improve accessibility verification, translation quality and structured user feedback while maintaining a lightweight and reliable architecture.

@@ -1,4 +1,4 @@
-URL: https://
+URL: https://aruzhan-portfolio.nfy.fyi/
 Commit: v1.0
-Test credentials: see submission form / not required
-Known limitations:
+Test credentials: not required
+Known limitations: Website availability depends on the free hosting provider. Previously cached resources may temporarily display outdated content. Full WCAG compliance has not been independently certified.

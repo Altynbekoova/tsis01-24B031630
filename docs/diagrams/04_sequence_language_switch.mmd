@@ -1,23 +1,20 @@
-%% Sequence — visitor switches language (FR-05 / FR-06, AC-03 / AC-04)
 sequenceDiagram
-    actor V as Visitor
-    participant UI as index.html (DOM)
-    participant LS as Language switcher buttons
-    participant I18N as i18n.js (dictionaries kk/ru/en)
-    participant ST as localStorage ("site-lang")
-
-    V->>UI: opens site
-    UI->>ST: read "site-lang"
-    alt saved language exists
-        ST-->>I18N: saved code (e.g. "ru")
-    else first visit
-        I18N->>I18N: browser language if kk/ru/en, else English
-    end
-    I18N-->>UI: apply texts to all data-i18n elements
-
-    V->>LS: clicks a language button
-    LS->>I18N: setLanguage(code)
-    I18N->>ST: save chosen code
-    I18N-->>UI: replace texts of all data-i18n elements
-    UI-->>V: section text in chosen language, scroll position kept (no reload)
-    Note over UI: document.documentElement.lang is updated for screen readers
+  actor V as Visitor
+  participant M as main.js
+  participant D as i18n.js dictionaries
+  participant S as localStorage
+  participant H as HTML DOM
+  V->>M: Open page
+  M->>S: Try read site-lang
+  alt Saved code valid
+    S-->>M: kk, ru or en
+  else Missing, invalid or unavailable
+    M->>M: Browser language or English
+  end
+  V->>M: Select language button
+  M->>H: Remember current section offset
+  M->>D: Read selected dictionary
+  D-->>M: Text, metadata, alt and aria strings
+  M->>H: Apply text, lang, pressed state; restore offset
+  M->>S: Try save supported code
+  Note over M,S: Storage exceptions do not block translation

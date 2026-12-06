@@ -1,3 +1,5 @@
+> HISTORICAL RECORD: this describes a previous revision. Current checks are in current/ and docs/04_testing.md.
+
 # Evidence — Stage 3: Testing and debugging
 
 Date: 2026-12-06

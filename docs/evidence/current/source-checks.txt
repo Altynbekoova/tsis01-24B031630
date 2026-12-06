@@ -1,0 +1,23 @@
+$ node scripts/verify-static.mjs
+PASS: KK/RU/EN key parity and 155 translated bindings.
+PASS: 8 required sections, unique IDs, valid fragment links, 6 projects, 2 electives and approved contacts.
+PASS: all local asset references exist, all images have alt attributes, no remote scripts/images.
+PASS: 11 inputs inventoried, 11 included images; all output hashes match the manifest (portrait metadata stripped).
+PASS: palette contrast #171717 on #F5F1E8: 15.90:1.
+PASS: palette contrast #171717 on #EDE7D9: 14.54:1.
+PASS: palette contrast #4A4A45 on #F5F1E8: 7.91:1.
+PASS: palette contrast #4A4A45 on #EDE7D9: 7.23:1.
+PASS: palette contrast #536E28 on #F5F1E8: 5.13:1.
+PASS: palette contrast #536E28 on #EDE7D9: 4.69:1.
+All source checks passed. This does not certify live links, deployment or full WCAG compliance.
+Exit: 0
+
+$ node --check src/js/main.js
+Exit: 0
+
+$ node --check src/js/i18n.js
+Exit: 0
+
+PASS: portrait EXIF entries = 0; no JPEG comment field; original excluded
+
+PASS: targeted src scan: no AWS/GitHub tokens, private key markers, student ID or group; this is not a complete manual privacy audit

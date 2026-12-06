@@ -1,37 +1,40 @@
 id,type,parent,text,priority,iteration
-US-01,US,,"As a visitor, I can read an intro that tells me who Aruzhan is and what she is interested in, so that I quickly understand the person behind the site.",P1,1
-US-02,US,US-01,"As a visitor, I can read about Aruzhan's education and subjects at KBTU, so that I can assess her academic background.",P1,1
-US-03,US,US-01,"As a visitor, I can browse projects in elegant cards, so that I can see evidence of Aruzhan's skills.",P1,1
-US-04,US,US-01,"As a visitor, I can switch the site between Kazakh, Russian and English at any time, so that I can read it in my preferred language.",P1,1
-US-05,US,US-01,"As a visitor, I can find a way to contact Aruzhan, so that I can reach her about opportunities.",P1,1
-US-06,US,US-01,"As a visitor, I can read a privacy note, so that I know how my visit and her personal data are handled.",P1,1
-US-07,US,US-01,"As a visitor, I can use the site comfortably on a phone, so that I am not forced to a desktop.",P1,1
-US-08,US,US-01,"As a visitor using reduced-motion settings or a screen reader, I can navigate the site without barriers, so that the design does not exclude me.",P1,2
-FR-01,FR,US-01,"The intro section presents Aruzhan's name, field of study and creative interests in three languages.",P1,1
-FR-02,FR,US-02,"The site contains education and subjects sections listing her KBTU programme and studied subjects, with all content present in kk, ru and en.",P1,1
-FR-03,FR,US-02,"The site contains an activities section describing verifiable activities; entries without confirmation are visually marked pending.",P1,1
-FR-04,FR,US-03,"The projects section shows at least three projects as cards, each with title, short description and status in the current language.",P1,1
-FR-05,FR,US-04,"A visible language switcher offers Kazakh, Russian and English on every section and changes all visible text of the current section without reloading the page.",P1,1
-FR-06,FR,US-04,"The site remembers the chosen language across visits using browser local storage and applies it on the next load.",P2,1
-FR-07,FR,US-05,"The contact section provides at least one working public contact channel chosen by Aruzhan, shown in three languages.",P1,2
-FR-08,FR,US-06,"A privacy section states what data the site stores (none on a server; language preference in local storage) and lists which personal identifiers are not published.",P1,2
-FR-09,FR,US-01,"The site contains the eight fixed sections: intro, education, subjects, activities, projects, plans, contact and privacy, all reachable from navigation.",P1,1
-NFR-01,NFR,,"All text meets WCAG 2.1 AA contrast on the cream #F5F1E8 background; muted green #B5CC8E is never used for small body text.",P1,1
-NFR-02,NFR,,"Layouts are responsive from 320 px mobile to wide desktop with readable text and no horizontal scrolling at common widths.",P1,1
-NFR-03,NFR,,"The site uses semantic HTML5 landmarks and passes basic accessibility checks (heading order, alt text, focus visibility, labelled controls).",P1,2
-NFR-04,NFR,,"The whole site is static HTML, CSS and vanilla JavaScript with no runtime package dependencies, deployable to InfinityFree as plain files under src/.",P1,1
-NFR-05,NFR,,"Animations are subtle and disabled when the user prefers reduced motion.",P1,2
-NFR-06,NFR,,"Pages load fast on mobile: optimised images, lazy loading below the fold, total page weight kept small for free hosting.",P2,1
-NFR-07,NFR,,"Every published statement is truthful and verifiable; unconfirmed information is marked pending, and no private personal identifiers appear anywhere in src/.",P1,2
-AC-01,AC,FR-01,"Given a first-time visitor opens the site, when the intro section is visible, then it shows Aruzhan's name, field of study and interests in the selected language with no placeholder text.",P1,1
-AC-02,AC,FR-02,"Given a visitor opens the education section, when she scrolls through it, then the KBTU programme name and subject list appear correctly in each of kk, ru and en.",P1,1
-AC-03,AC,FR-05,"Given a visitor reads any section, when she selects a different language in the switcher, then all visible text of that section changes to the chosen language within one second and her scroll position is preserved.",P1,1
-AC-04,AC,FR-06,"Given a visitor chose English and closed the browser, when she returns to the site later, then the site loads in English without her re-selecting it.",P2,1
-AC-05,AC,FR-04,"Given a visitor opens the projects section on a 375 px wide phone, when she views the cards, then each card shows title, description and status, cards stack in one column with no horizontal overflow.",P1,1
-AC-06,AC,FR-07,"Given a visitor opens the contact section, when she follows the published contact channel, then it opens a valid, working destination controlled by Aruzhan.",P1,2
-AC-07,AC,FR-08,"Given a visitor opens the privacy section, then it explains that no server-side data is collected, that language preference is stored locally, and lists identifier types that are never published, in all three languages.",P1,2
-AC-08,AC,FR-09,"Given a visitor opens the site from the home page, when she uses the navigation, then all eight sections are reachable in at most two clicks and each has content in the current language.",P1,1
-AC-09,AC,NFR-01,"Given body text is rendered in near-black #171717 on cream #F5F1E8, when contrast is measured, then the ratio is at least 4.5:1 for body text and 3:1 for large text.",P1,1
-AC-10,AC,NFR-02,"Given the site is opened at 320 px, 375 px, 768 px and 1280 px widths, when each page is viewed, then content fits the viewport, text remains readable and no horizontal scrolling is required.",P1,1
-AC-11,AC,NFR-05,"Given a visitor has reduced motion enabled in the operating system, when she browses the site, then decorative animations are disabled and all content remains fully usable.",P1,2
-AC-12,AC,NFR-07,"Given the final pre-launch review, when every text and image in src/ is checked against the content inventory in 02_content_privacy.md, then no private identifier is present and no unmarked unverified claim exists.",P1,2
+FR-01,FR,,"The intro section presents Aruzhan's name, field of study and creative interests in three languages.",high,1
+FR-02,FR,,"Education identifies KBTU, Information Systems, SITE and fifth semester; Lyceum 178 stays prominent and earlier schools are collapsed. Subjects distinguish selected study areas and the two fifth-semester electives in kk, ru and en.",high,1
+FR-03,FR,,"Activities identify fifth-semester work, Higgsfield SOUL CAMP hackathon participation and the separate Valerie concept without invented awards.",high,1
+FR-04,FR,,"The projects section shows at least three projects as cards, each with title, short description and status in the current language.",high,1
+FR-05,FR,,"A visible language switcher offers Kazakh, Russian and English on every section and changes all visible text of the current section without reloading the page.",high,1
+FR-06,FR,,The site remembers the chosen language across visits using browser local storage and applies it on the next load.,medium,1
+FR-07,FR,,"The contact section provides at least one working public contact channel chosen by Aruzhan, shown in three languages.",high,2
+FR-08,FR,,"Privacy explains local language storage, no application forms or tracking, possible host request logs, approved university email and omitted private identifiers.",high,2
+FR-09,FR,,"The site contains the eight fixed sections: intro, education, subjects, activities, projects, plans, contact and privacy, all reachable from navigation.",high,1
+NFR-01,NFR,,All text meets WCAG 2.1 AA contrast on the cream #F5F1E8 background; muted green #B5CC8E is never used for small body text.,high,1
+NFR-02,NFR,,Layouts are responsive from 320 px mobile to wide desktop with readable text and no horizontal scrolling at common widths.,high,1
+NFR-03,NFR,,"The site uses semantic HTML5 landmarks and passes basic accessibility checks (heading order, alt text, focus visibility, labelled controls).",high,2
+NFR-04,NFR,,"The whole site is static HTML, CSS and vanilla JavaScript with no runtime package dependencies, deployable to InfinityFree as plain files under src/.",high,1
+NFR-05,NFR,,Animations are subtle and disabled when the user prefers reduced motion.,high,2
+NFR-06,NFR,,"Pages load fast on mobile: optimised images, lazy loading below the fold, total page weight kept small for free hosting.",medium,1
+NFR-07,NFR,,"Every published statement is truthful and verifiable; unconfirmed information is marked pending, and no private personal identifiers appear anywhere in src/.",high,2
+US-01,US,FR-01,"As a visitor, I can read an intro that tells me who Aruzhan is and what she is interested in, so that I quickly understand the person behind the site.",high,1
+US-02,US,FR-02,"As a visitor, I can read about Aruzhan's education and subjects at KBTU, so that I can assess her academic background.",high,1
+US-03,US,FR-04,"As a visitor, I can browse projects in elegant cards, so that I can see evidence of Aruzhan's skills.",high,1
+US-04,US,FR-05,"As a visitor, I can switch the site between Kazakh, Russian and English at any time, so that I can read it in my preferred language.",high,1
+US-05,US,FR-07,"As a visitor, I can find a way to contact Aruzhan, so that I can reach her about opportunities.",high,1
+US-06,US,FR-08,"As a visitor, I can read a privacy note, so that I know how my visit and her personal data are handled.",high,1
+US-07,US,FR-09,"As a visitor, I can use the site comfortably on a phone, so that I am not forced to a desktop.",high,1
+US-08,US,FR-09,"As a visitor using reduced-motion settings or a screen reader, I can navigate the site without barriers, so that the design does not exclude me.",high,2
+US-09,US,FR-06,As a returning visitor I want my chosen language restored so I can continue reading.,medium,1
+US-10,US,FR-03,As a visitor I want accurate activity and achievement descriptions so I can distinguish participation from awards.,high,2
+AC-01,AC,US-01,"Given a first-time visitor opens the site, when the intro section is visible, then it shows Aruzhan's name, field of study and interests in the selected language with no placeholder text.",high,1
+AC-02,AC,US-02,"Given any supported language, when Education and Subjects are read, then KBTU, Information Systems, SITE, fifth semester, Lyceum 178 and the two electives are present; earlier schools start collapsed and can be expanded.",high,1
+AC-03,AC,US-04,"Given a visitor reads any section, when she selects a different language in the switcher, then all visible text of that section changes to the chosen language within one second and her scroll position is preserved.",high,1
+AC-04,AC,US-09,"Given a visitor selects kk, ru or en, when the page is reloaded with local storage available, then the selected language is restored without reselecting it.",medium,1
+AC-05,AC,US-03,"Given a visitor opens the projects section on a 375 px wide phone, when she views the cards, then each card shows title, description and status, cards stack in one column with no horizontal overflow.",high,1
+AC-06,AC,US-05,"Given a visitor opens the contact section, when she follows the published contact channel, then it opens a valid, working destination controlled by Aruzhan.",high,2
+AC-07,AC,US-06,"Given any supported language, when Privacy is read, then it explains local language storage, no application analytics or forms, possible host logs, approved contacts and omitted identifiers.",high,2
+AC-08,AC,US-07,"Given a visitor opens the site from the home page, when she uses the navigation, then all eight sections are reachable in at most two clicks and each has content in the current language.",high,1
+AC-09,AC,US-08,"Given body text is rendered in near-black #171717 on cream #F5F1E8, when contrast is measured, then the ratio is at least 4.5:1 for body text and 3:1 for large text.",high,1
+AC-10,AC,US-07,"Given the site is opened at 320 px, 375 px, 768 px and 1280 px widths, when each page is viewed, then content fits the viewport, text remains readable and no horizontal scrolling is required.",high,1
+AC-11,AC,US-08,"Given a visitor has reduced motion enabled in the operating system, when she browses the site, then decorative animations are disabled and all content remains fully usable.",high,2
+AC-12,AC,US-06,"Given the final pre-launch review, when every text and image in src/ is checked against the content inventory in 02_content_privacy.md, then no private identifier is present and no unmarked unverified claim exists.",high,2
+AC-13,AC,US-10,"Given Activities and Projects are visible, when I read them in any language, then fifth-semester context and Higgsfield SOUL CAMP are explicit, AI filmmaking is not duplicated, and Valerie remains separate without a claimed award.",high,2

@@ -1,13 +1,5 @@
-# Pending tests (not represented as PASS or FAIL)
+# Verification scope and remaining checks
 
-## T-14 — Rendering
-- Steps: View the KK version in the sandbox browser.
-- Expected: Kazakh letters render correctly.
-- Actual observation: Kazakh-specific letters showed as empty boxes in the headless sandbox, which lacks fonts with these glyphs. Site uses system fonts only; not reproducible without a real device.
-- Follow-up: Pending: check on a real phone and laptop.
+Updated 6 December 2026. Manual testing by the author and one independent participant, desktop/mobile visual checks, public HTTPS access and incognito retesting are recorded in docs/04_testing.md, docs/manual-test-sheet.md and docs/tests.csv. They are no longer pending. The 34 executed records retain 32 PASS and 2 initial FAIL.
 
-## T-15 — Deployment
-- Steps: Upload src/ to InfinityFree htdocs; open the site over HTTPS.
-- Expected: Site loads over HTTPS as plain files.
-- Actual observation: Not performed in this stage.
-- Follow-up: Pending: deployment by Aruzhan.
+Remaining unverified scope: comprehensive keyboard and screen-reader testing, independent native-speaker proofreading, a comprehensive privacy/security audit and long-term hosting reliability. Informational DevTools issues were not investigated. No additional PASS or FAIL is assigned. Final document review, documentation commit, final release SHA, target v1.0 tag and form submission remain.

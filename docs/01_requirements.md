@@ -1,8 +1,7 @@
 # Requirements baseline
 
-Status: planning and design only. The website is not implemented yet.
-Anything marked **pending** needs confirmation from Aruzhan before it can be
-published. No personal details, achievements or test results have been invented.
+Status: Implemented, tested and successfully deployed on InfinityFree. Formal teacher approval has not been recorded.
+Unconfirmed information must not be presented as verified. All project claims are subject to author review and available supporting evidence.
 
 ## Target audience
 
@@ -77,17 +76,16 @@ payments, installable app. See "Exclusions" below.
   phone number, personal ID number, exact home location, private accounts).
 - **C8 — Accessibility:** colour contrast must meet WCAG 2.1 AA for body text;
   animations must respect `prefers-reduced-motion`.
-- **C9 — Timeline:** two supervised iterations within the TSIS #01 schedule
-  (see "Backlog and iterations"); deadline per university calendar. *pending:
-  exact dates to be confirmed by the instructor.*
+- **C9 — Timeline:** two development iterations; no supervision session is claimed.
+  Deadline from the exact Submission Guide: 6 December 2026, 23:59 UTC+5.
 
 ## Risks
 
 | ID | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- |
 | R1 | Publishing private data by accident (address, phone, ID number) | Medium | High | Content inventory classifies every item public/private/omitted before it is written; final pre-launch privacy review against `02_content_privacy.md` |
-| R2 | Kazakh or Russian translations contain errors or awkward wording | Medium | Medium | Aruzhan (native speaker context) drafts Kazakh and Russian herself; *pending: native-speaker review pass in iteration 2* |
-| R3 | InfinityFree limits or unexpected behaviour (ads injection, slow FTP, free-hosting banners) | Medium | Medium | Test on the real host early in iteration 1; keep the site dependency-free so it can move to another static host quickly |
+| R2 | Kazakh or Russian translations contain errors or awkward wording | Medium | Medium | Language switching and visual presentation were tested; independent native-speaker proofreading remains a limitation. |
+| R3 | InfinityFree limits or unexpected behaviour (ads injection, slow FTP, free-hosting banners) | Medium | Medium | Production testing was completed on InfinityFree on 6 December 2026; the original early-hosting target was not evidenced |
 | R4 | Large images make the site slow on mobile data | Medium | Medium | Optimise and resize images before upload; lazy-load below-the-fold images |
 | R5 | Low contrast of muted green accent on cream background | Medium | Medium | Green used for accents/large text, never for small body text; contrast checked during testing |
 | R6 | Scope creep (extra sections, frameworks, animations) delaying the deadline | Medium | Medium | Fixed eight-section scope; backlog priorities; framework ban is a constraint, not a preference |
@@ -112,15 +110,14 @@ Explicitly excluded from this project:
 
 ## Backlog and iterations
 
-Priorities: **P1** must ship, **P2** should ship, **P3** nice to have.
+Historical backlog labels: **P1** must ship, **P2** should ship, **P3** nice to have. Current CSV uses high/medium priorities. The outcomes below are planned exit conditions, not assertions of completion.
 Stable IDs refer to `requirements.csv`.
 
-### Iteration 1 — Foundation (planning → first hosted prototype)
+### Iteration 1 — Foundation (initial plan and local prototype)
 
 | Priority | Items (IDs) | Outcome |
 | --- | --- | --- |
 | P1 | FR-01, FR-02, FR-03, FR-04, FR-05, NFR-01..NFR-05, US-01..US-04 | All eight sections exist with placeholder-safe, truthful draft content in three languages; design system (colours, type, spacing) applied; site reachable over HTTPS on InfinityFree |
-| P1 | Planning set: `01_requirements.md`, `02_content_privacy.md`, `03_design.md`, diagrams | Approved baseline before coding continues |
 | P2 | FR-06 (language preference remembered), NFR-06 | Better language experience |
 | P3 | — | — |
 
@@ -140,3 +137,11 @@ private data present; no fabricated claims.
 **Iteration 2 exit criteria:** all P1 requirements pass their acceptance
 criteria, testing documented in `04_testing.md` and `tests.csv`, site launched
 and verified on the host, reflection written.
+
+## Final submission revision - 6 December 2026
+
+The current CSV supersedes the initial relationship layout: FR and NFR are roots, US parents reference FR, and AC parents reference US. Stable existing IDs were retained. There are 9 FR, 7 NFR, 10 US and 13 AC. Non-functional criteria are additionally mapped in the traceability table, because the required CSV has one parent column.
+
+Iteration 1 delivered the initial static portfolio, dictionaries and navigation. Iteration 2 includes responsive fixes, privacy corrections, actual local project images, portrait, prominent KBTU/SITE/fifth semester and Lyceum 178, collapsed earlier schools, consolidated Higgsfield SOUL CAMP activities, updated project descriptions, evidence reconstruction and regression checks. These changes came from the recorded user feedback, not an invented teacher checkpoint.
+
+The author and one independent participant completed manual testing. Hosted HTTPS checks and KK/RU/EN visual checks were recorded, and the author-reviewed AI decisions are 4 accepted, 1 corrected and 1 rejected. The test ledger contains 34 executed records: 32 PASS and 2 initial FAIL, neither reproduced in incognito retesting. Full accessibility certification, independent native-speaker proofreading and a comprehensive privacy audit are not claimed. Remaining submission steps are review of the final documents, a documentation commit, its final release SHA, creation of the target v1.0 tag and form submission. Portrait and public contacts are explicitly requested for publication; student ID and class group remain submission-only.

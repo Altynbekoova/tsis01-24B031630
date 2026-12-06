@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-06T08:05:47.091Z",
+  "browser": "158.0.8127.108",
+  "url": "http://127.0.0.1:8765",
+  "results": [
+    {
+      "id": "C-01",
+      "ac": "AC-01",
+      "name": "Intro and metadata in all languages",
+      "result": "PASS",
+      "actual": "KK/RU/EN title, lang and intro populated"
+    },
+    {
+      "id": "C-02",
+      "ac": "AC-02",
+      "name": "Education and school disclosure",
+      "result": "PASS",
+      "actual": "Lyceum 178 visible; earlier schools closed initially and disclosure toggles"
+    },
+    {
+      "id": "C-03",
+      "ac": "AC-03",
+      "name": "Language change preserves current section offset",
+      "result": "PASS",
+      "actual": "Projects offset -1672.625 -> -1673.03125 CSS pixels"
+    },
+    {
+      "id": "C-04",
+      "ac": "AC-04",
+      "name": "Remember language on reload",
+      "result": "PASS",
+      "actual": "KK/RU/EN each persisted after reload (not browser-close lifetime test)"
+    },
+    {
+      "id": "C-05",
+      "ac": "AC-05",
+      "name": "Six project cards on 375px",
+      "result": "PASS",
+      "actual": "6 cards contain title, description, status; document width 375"
+    },
+    {
+      "id": "C-06",
+      "ac": "AC-06",
+      "name": "Approved contact markup",
+      "result": "PASS",
+      "actual": "University email and GitHub links present; remote destinations not checked"
+    },
+    {
+      "id": "C-07",
+      "ac": "AC-07",
+      "name": "Privacy in three languages",
+      "result": "PASS",
+      "actual": "Privacy statement populated in all 3 languages; host-log and local-storage text retained"
+    },
+    {
+      "id": "C-08",
+      "ac": "AC-08",
+      "name": "Mobile navigation and Escape focus",
+      "result": "PASS",
+      "actual": "All 8 navigation targets reached, menu closes; Escape returns focus"
+    },
+    {
+      "id": "C-09",
+      "ac": "AC-10",
+      "name": "Responsive overflow in three languages",
+      "result": "PASS",
+      "actual": "18 combinations: 320/375/768/1080/1280/1440 × KK/RU/EN; no page/header overflow"
+    },
+    {
+      "id": "C-10",
+      "ac": "AC-11",
+      "name": "Reduced motion",
+      "result": "PASS",
+      "actual": "All reveal elements visible with reduced-motion emulation"
+    },
+    {
+      "id": "C-11",
+      "ac": "",
+      "name": "Image dialog, close and focus return",
+      "result": "PASS",
+      "actual": "Native dialog opens, Escape closes, trigger focus restored"
+    },
+    {
+      "id": "C-12",
+      "ac": "",
+      "name": "Local resources and no cookies",
+      "result": "PASS",
+      "actual": "No external requests; no cookies; only site-lang; all images decode"
+    },
+    {
+      "id": "C-13",
+      "ac": "",
+      "name": "No script errors",
+      "result": "PASS",
+      "actual": "0 uncaught page errors during tests"
+    },
+    {
+      "id": "C-14",
+      "ac": "AC-13",
+      "name": "Fifth semester and hackathon separation",
+      "result": "PASS",
+      "actual": "Semester, Higgsfield SOUL CAMP and separate Valerie description present"
+    },
+    {
+      "id": "C-15",
+      "ac": "",
+      "name": "Graceful storage failure",
+      "result": "PASS",
+      "actual": "Language switch works when storage reads/writes throw"
+    },
+    {
+      "id": "C-16",
+      "ac": "",
+      "name": "No-JavaScript fallback",
+      "result": "PASS",
+      "actual": "English content/navigation usable at 375px with JS disabled"
+    }
+  ],
+  "errors": [],
+  "external": []
+}

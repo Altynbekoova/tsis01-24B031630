@@ -1,2 +1,28 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Project: Multilingual Personal Portfolio Website
+
+Student: Altynbekova Aruzhan
+Student ID: 24B031630
+Group: Thu, 14 - 17
+
+GitHub repository:
+https://github.com/Altynbekoova/tsis01-24B031630
+
+Published website:
+https://aruzhan-portfolio.nfy.fyi/
+
+AI-assisted development tools:
+Bolt.new, v0, ChatGPT and Codex.
+
+Bolt.new project:
+https://bolt.new/~/github-diqfju7q
+
+v0 project:
+https://v0.app/altynbekoova-studio/chat/continue-tsis-project-review-LImryBvaFlU
+
+Implementation commit:
+e353dc8cd33165012187294532166b103087ab1e
+
+Release tag: v1.0
+
+AI interaction records are available in the ai/ directory.
+Technical documentation and verification evidence are available in the docs/ directory.

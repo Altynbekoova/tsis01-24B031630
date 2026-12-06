@@ -13,7 +13,7 @@ for x in rows:
 assert len({x['iteration'] for x in rows})>=2
 print('PASS: requirements schema, IDs, FR -> US -> AC parents, criteria per story, two iterations')
 sub=json.loads((r/'submission.json').read_text());assert set(sub)==set('student_id full_name group site_url repo_url release_tag vibe_platform vibe_project_url languages has_auth known_limitations'.split());assert sub['languages']==['kk','ru','en'] and not sub['has_auth']
-print('PASS: exact submission.json keys; unresolved launch fields remain honestly empty')
+print('PASS: exact submission.json keys; KK/RU/EN languages and no-auth declaration validated')
 for p in r.rglob('*.csv'):
  assert b'\r' not in p.read_bytes(),str(p)
 print('PASS: CSV files use UTF-8 and LF')

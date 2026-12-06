@@ -1,0 +1,5 @@
+PASS: requirements schema, IDs, FR -> US -> AC parents, criteria per story, two iterations
+PASS: exact submission.json keys; unresolved launch fields remain honestly empty
+PASS: CSV files use UTF-8 and LF
+PASS: six evidence records have required headings (does not certify transcript completeness)
+PASS: >=12 executed records, PASS/FAIL only, every AC mapped (scope limits in traceability)

@@ -1,3 +1,5 @@
+> HISTORICAL RECORD: this describes a previous revision. Current checks are in current/ and docs/04_testing.md.
+
 # Stage 5 — Refactoring (ChatGPT)
 
 ## Input and scope

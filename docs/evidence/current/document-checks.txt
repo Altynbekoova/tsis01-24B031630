@@ -1,0 +1,6 @@
+Documentation refresh, 6 December 2026. Earlier output retained under historical/.
+PASS: requirements schema, IDs, FR -> US -> AC parents, criteria per story, two iterations
+PASS: exact submission.json keys; KK/RU/EN languages and no-auth declaration validated
+PASS: CSV files use UTF-8 and LF
+PASS: six evidence records have required headings (does not certify transcript completeness)
+PASS: >=12 executed records, PASS/FAIL only, every AC mapped (scope limits in traceability)

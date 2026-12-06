@@ -1,0 +1,4 @@
+PASS: exact five required submission filenames exist and are nonempty.
+PASS: PDFs reopen and identify review status; PPTX structure, font policy, source notes and 7 rendered slides checked.
+PASS: UTF-8 text files decode; current src hashes match the tested-source manifest.
+No deployment, push, v1.0 tag, teacher approval or manual session performed.

@@ -1,15 +1,9 @@
-%% Mobile wireframe — single column, 320–480 px, stacked sections
-block-beta
-    columns 1
-
-    Header["header — name · menu button · language switcher"]
-    Menu["menu (disclosure) — 8 section links"]
-    IntroS["INTRO — headline, name, interests"]
-    EduS["EDUCATION — KBTU, Information Systems"]
-    SubjS["SUBJECTS — subject groups"]
-    ActS["ACTIVITIES"]
-    ProjS["PROJECTS — cards stacked one column"]
-    PlansS["PLANS"]
-    ContactS["CONTACT — public channel"]
-    PrivS["PRIVACY — data policy note"]
-    FootS["footer — links · credit"]
+flowchart TD
+  Header["Name / language / menu"] --> Hero["Headline, introduction, then portrait"]
+  Hero --> Education["KBTU / SITE / semester 5; Lyceum 178; collapsed earlier schools"]
+  Education --> Subjects["Two fifth-semester electives + selected study areas"]
+  Subjects --> Activities["Fifth-semester activities: SOUL CAMP / design / collaboration"]
+  Activities --> Projects["One-column project cards and images"]
+  Projects --> Plans["Future plans"]
+  Plans --> Contact["University email / GitHub"]
+  Contact --> Footer["Privacy / expandable credits / footer"]

@@ -1,16 +1,9 @@
-%% Desktop wireframe — asymmetric editorial grid, 12-column
-%% cream #F5F1E8 · ink #171717 · accent #B5CC8E
-block-beta
-    columns 12
-
-    Header["header — name · section links · language switcher"]:12
-    Hero["INTRO — oversized editorial headline, name + positioning, interests line"]:8
-    HeroAside["accent block — muted green, decorative rule"]:4
-    Edu["EDUCATION — KBTU, Information Systems"]:5
-    Subjects["SUBJECTS — grouped subject list"]:7
-    Acts["ACTIVITIES"]:4
-    Cards["PROJECTS — asymmetric card grid (elegant cards, varied spans)"]:8
-    Plans["PLANS"]:6
-    ContactC["CONTACT"]:6
-    PrivacyB["PRIVACY — data policy note"]:12
-    Footer["footer — privacy link · contact link · credit"]:12
+flowchart TD
+  Header["Name / 8 anchors / language"] --> Hero["Headline and introduction | portrait"]
+  Hero --> Education["KBTU / SITE / semester 5; Lyceum 178; collapsed earlier schools"]
+  Education --> Subjects["Two fifth-semester electives + selected study areas"]
+  Subjects --> Activities["Fifth-semester activities: SOUL CAMP / design / collaboration"]
+  Activities --> Projects["Project images alongside descriptions; creative image pairs"]
+  Projects --> Plans["Future plans"]
+  Plans --> Contact["University email / GitHub"]
+  Contact --> Footer["Privacy / expandable credits / footer"]

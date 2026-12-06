@@ -1,0 +1,105 @@
+Proceed with Stage 2: Website Implementation.
+
+Read AGENTS.md, README.md, docs/01_requirements.md, docs/requirements.csv, docs/02_content_privacy.md, docs/03_design.md and all design diagrams before implementation.
+
+Build a fully functional, original multilingual personal portfolio for Altynbekova Aruzhan, an Information Systems student at KBTU.
+
+**CREATIVE DIRECTION**
+
+Create a premium creative editorial portfolio that feels like an independent design magazine, not a generic student portfolio or corporate landing page.
+
+- Warm cream background #F5F1E8.
+- Near-black typography #171717.
+- Muted green accent #B5CC8E.
+- Secondary neutral color #D9D2C5.
+- Oversized editorial headings.
+- Sophisticated typography and generous whitespace.
+- Asymmetric compositions and numbered sections.
+- Thin decorative lines and elegant project cards.
+- Subtle hover effects and scroll animations.
+- Respect prefers-reduced-motion.
+- Beautiful mobile layout.
+- Use original CSS-based decorative graphics instead of random stock photographs.
+- Avoid generic gradients, excessive rounded cards and unnecessary visual clutter.
+
+**HERO SECTION**
+
+Large headline: "Where technology meets creativity."
+
+Present Aruzhan as an Information Systems student interested in software development, design and AI-powered creative experiences.
+
+Include a prominent selected-work navigation button.
+
+**REQUIRED SECTIONS**
+
+1. Introduction
+2. Education: KBTU, Information Systems
+3. Subjects: selected learning areas including Software Engineering, iOS Development, Probability and Statistics, Cybersecurity, and Physics
+4. Activities: graphic design, creative coding, AI filmmaking and collaborative creative projects
+5. Projects:
+   - Smart Campus Room Checker — software engineering, availability checking, validation and testing.
+   - AutoShop — full-stack development, product filters and purchase history.
+   - Favorites Navigator — Swift and UIKit application with movie navigation.
+   - Lucy Bloom — collaborative AI fashion creative concept developed during SOUL CAMP.
+   - Valerie — unofficial GTA VI-inspired AI cinematic concept.
+6. Future Plans: describe continued learning and exploration of technology and creativity without inventing a specific career commitment.
+7. Contact: prepare a safe professional contact section; do not invent email addresses or social media URLs.
+8. Privacy: concise statement explaining public content, no authentication, no tracking and no unnecessary collection of personal data. Explain any local storage actually used.
+
+The previous high school remains unconfirmed. Do not invent its name. Record this as a pending content requirement.
+
+Do not invent achievements, employment history, qualifications, grades or project metrics.
+
+**MANDATORY AUTOMATED CHECK REQUIREMENTS**
+
+Language buttons must use exactly:
+
+- data-testid="lang-kk"
+- data-testid="lang-ru"
+- data-testid="lang-en"
+
+If a mobile menu is implemented, use data-testid="menu".
+
+Use these exact section attributes:
+
+- data-section="intro"
+- data-section="education"
+- data-section="subjects"
+- data-section="activities"
+- data-section="projects"
+- data-section="plans"
+- data-section="contact"
+- data-section="privacy"
+
+Implement complete Kazakh, Russian and English translations of all essential content, navigation, buttons, accessibility labels and page metadata.
+
+Update document.documentElement.lang to kk, ru or en when switching languages.
+
+Persist only the selected language using localStorage with graceful error handling.
+
+**TECHNICAL REQUIREMENTS**
+
+- Keep all deployable website files inside src/.
+- Use semantic HTML5, maintainable CSS and vanilla JavaScript.
+- Separate translations and content from presentation.
+- No backend, database or authentication.
+- No runtime framework dependencies.
+- Must work on InfinityFree static hosting without a build step.
+- Use relative asset paths.
+- UTF-8 charset and responsive viewport.
+- Meaningful translated document titles.
+- Every image must have appropriate alt text.
+- Accessible keyboard navigation, visible focus indicators and sufficient contrast.
+- No horizontal scrolling at 375px width.
+- No broken links or missing assets.
+- No insecure HTTP assets.
+- No private student ID, group information, passwords or secrets in the public website.
+- Preserve all assignment documentation and repository files.
+
+Implement the website now and make it visible in the Bolt preview. If necessary, configure a minimal development-only preview server without adding runtime dependencies.
+
+Save the exact implementation prompt and a snapshot of the first usable implementation in docs/evidence/.
+
+Do not claim tests have passed unless they were actually executed. Do not fabricate teacher approval or deployment results.
+
+At the end, summarize implemented features, changed files, actual checks performed, and remaining limitations.

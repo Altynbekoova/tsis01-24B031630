@@ -1,62 +1,207 @@
-# Testing, security and quality
+# Testing, Security and Quality Assurance
 
-Detailed test rows are in [`tests.csv`](tests.csv); raw observations are in
-[`evidence/stage3-testing.md`](evidence/stage3-testing.md).
+## 1. Testing Overview
 
-## Automated checks
+**Testing date:** 6 December 2026
 
-Run on 2026-12-06 by an AI assistant (v0) in a Vercel Sandbox VM, using a
-headless Chromium browser (`agent-browser`) against `src/` served as plain
-static files. Measurements came from in-page `getBoundingClientRect`,
-`getComputedStyle`, `scrollWidth` and the WCAG 2.1 contrast formula.
+**Project:** Multilingual Personal Portfolio Website
 
-- Initial round: 13 defects found (D-01 to D-13), recorded before any change.
-- Re-test round: T-01 to T-13 pass; T-14 (Kazakh glyphs on a real device) and
-  T-15 (InfinityFree HTTPS deployment) were not run.
-- JavaScript syntax check (`node --check`) passed for `main.js` and `i18n.js`;
-  no browser console errors.
+**Testing environments:** Local development environment and production hosting on InfinityFree.
 
-## Manual user testing
+**Production URL:** https://aruzhan-portfolio.nfy.fyi/
 
-Pending. No manual sessions with real users, real phones or a screen reader
-have been carried out yet. Results will be added here only after they happen.
+**Participants:** Project author and one independent participant.
 
-## Defects and corrections
+**Devices:** MacBook Air and smartphone.
 
-| ID | Defect | Correction | Re-test |
-| --- | --- | --- | --- |
-| D-01 | Menu button off-screen at 375 px; menu could not open | Header tools no longer shrink; brand name hidden below 560 px; 44 px touch targets | T-08, T-10 pass |
-| D-02 | Language switch and menu off-screen at 320 px | Same as D-01 | T-10 pass |
-| D-03 | 701–1000 px: full nav shown, menu hidden, items clipped | Collapsed nav below 1080 px (CSS and `NAV_BREAKPOINT` in `main.js`) | T-10 pass |
-| D-04 | Invalid `gap: var(--space * 3)` | `gap: calc(var(--space) * 3)` | Gap measures 24 px |
-| D-05 | Brand mark "A—" wrapped | `white-space: nowrap` on the mark | Visual check pass |
-| D-06 | Small green text 3.14–3.44:1 | `--green-deep` changed to `#536E28` (5.13:1 / 4.69:1) | T-09 pass |
-| D-07 | Vite blocked the preview host | `server.allowedHosts: [".vercel.run"]` (dev only) | Dev preview loads |
-| D-08 | Empty band above hero on tablets | Hero uses fixed top padding below 1080 px | Visual check pass |
-| D-09 | Project cards had no status | Status line in kk/ru/en (values confirmed by Aruzhan) | T-05 pass |
-| D-10 | No contact channel | Public GitHub profile link | T-06 pass |
-| D-11 | Privacy did not list unpublished identifiers | `privacy.p4` list in kk/ru/en | T-07 pass |
-| D-12 | Empty test records | This chapter and `tests.csv` | — |
-| D-13 | Inconsistent requirement IDs/types | `requirements.csv` uses US/FR/NFR/AC | — |
+The testing process was designed to verify functional requirements, multilingual support, responsive design, accessibility, privacy, navigation and deployment reliability.
 
-## HTTPS, input validation, secrets, authentication, failure handling, backup
+Testing included automated browser checks, static source validation, manual user testing and post-deployment verification.
 
-- **HTTPS:** InfinityFree HTTPS not verified yet (T-15 pending). The only
-  outbound link (GitHub) uses HTTPS.
-- **Input validation:** the site has no forms or user input; the only stored
-  value is the language code, which is checked against `kk`/`ru`/`en` before use.
-- **Secrets:** none required or present; scan of `src/` found no keys,
-  tokens or passwords (T-12).
-- **Authentication:** not applicable; the site is public and read-only.
-- **Failure handling:** if JavaScript or `localStorage` is unavailable, the
-  English HTML remains readable; reduced-motion users get all content without
-  reveal animations (T-11).
-- **Backup:** the Git repository on GitHub is the backup of all source and
-  documentation.
+## 2. Automated Testing
 
-## Stage 5 regression status
+Automated browser testing was conducted using Chrome 158.0.8127.108 in a headless macOS environment through a local static HTTP server.
 
-The earlier v0 browser results describe the pre-refactoring version, not a new
-browser run of the modified files. See `evidence/stage5-refactoring.md` for the
-actual static checks and blocked browser run. The pending checks T-14 and T-15
-are retained in `evidence/pending-tests.md` outside the strict PASS/FAIL CSV.
+All 16 automated browser checks and four static source checks passed successfully.
+
+The automated testing process covered:
+
+- Kazakh, Russian and English language switching.
+- Language preference persistence after refreshing.
+- Navigation across all eight website sections.
+- Mobile menu functionality and focus restoration.
+- Expandable education history.
+- Project image dialog functionality.
+- Responsive layouts and horizontal overflow.
+- Image decoding and local asset availability.
+- Local storage exception handling.
+- Reduced-motion preferences.
+- JavaScript error detection.
+- English content availability when JavaScript is disabled.
+
+Responsive testing covered six viewport widths: 320, 375, 768, 1080, 1280 and 1440 pixels. Each width was tested in all three supported languages, resulting in 18 viewport-language combinations.
+
+No document or header overflow was detected during these automated checks.
+
+The automated test scripts and supporting results are available in:
+
+- `scripts/browser-check.cjs`
+- `scripts/verify-static.mjs`
+- `scripts/verify-docs.py`
+- `docs/evidence/current/`
+
+## 3. Requirements Traceability
+
+| Acceptance criterion | Executed tests | Result and verification scope |
+|---|---|---|
+| AC-01 | C-01, M-01 | PASS: introductory content, page metadata and language switching verified in three languages. |
+| AC-02 | C-02, S-03, M-02 | PASS: education content and expandable school history verified. |
+| AC-03 | C-03, C-01 | PASS: automated verification of language changes and section-position preservation. |
+| AC-04 | C-04, M-04 | PASS: language preference retained after refreshing in tested scenarios. |
+| AC-05 | C-05 | PASS: six project cards displayed at a viewport width of 375 pixels. |
+| AC-06 | C-06, M-08 | PASS within tested scope: approved contact markup verified, project links reported working and university email opened the mail application during local testing. |
+| AC-07 | C-07 | PASS: privacy statements displayed in all three languages. |
+| AC-08 | C-08, M-03 | PASS: mobile navigation, menu behavior and automated focus restoration verified. |
+| AC-09 / NFR-01 | S-01 | PASS: six text and background color combinations met the tested contrast threshold. |
+| AC-10 / NFR-02 | C-09, M-09 | PASS: responsive layouts verified through automated and manual testing. |
+| AC-11 / NFR-05 | C-10 | PASS: content remained visible under reduced-motion emulation. |
+| AC-12 / NFR-07 | S-02 | PARTIAL: portrait metadata removal and targeted privacy source checks verified. A comprehensive privacy audit was not conducted. |
+| AC-13 | C-14 | PASS: fifth-semester information, SOUL CAMP participation and the separate Valerie concept were present. |
+
+Each PASS result applies to the specific assertions and observations recorded during testing. It does not automatically certify every aspect of the associated requirement.
+
+Independent native-speaker proofreading and comprehensive accessibility certification remain outside the verified scope.
+
+## 4. Manual User and Cross-Device Testing
+
+Manual testing was conducted by the project author and one independent participant on 6 December 2026.
+
+The independent participant accessed the published website using a smartphone. The project author conducted additional desktop testing using Google Chrome on a MacBook Air.
+
+The independent participant confirmed that the tested functionality worked correctly and reported no usability problems. Screenshots were collected to document the observed results.
+
+| Test scenario | Observed result |
+|---|---|
+| Language switching | All three supported languages displayed correctly in the inspected views. |
+| Education section | Previous education details expanded correctly. |
+| Mobile navigation | The mobile navigation menu opened and displayed correctly. |
+| Language persistence | The selected language was retained after refreshing, as reported by the participant. |
+| Keyboard accessibility | Visible keyboard focus was confirmed. Full keyboard interaction was not separately verified. |
+| Image rendering | The portrait and inspected project images displayed correctly. |
+| Content readability | No readability or usability problems were reported. |
+| External links | Project links were reported working. The email link opened the mail application during local testing. |
+| Responsive presentation | The inspected desktop and smartphone layouts displayed correctly. |
+| Production accessibility | The published website was successfully accessed through HTTPS. |
+
+Detailed manual testing results are recorded in `docs/manual-test-sheet.md`.
+
+Supporting screenshots are stored in `docs/evidence/manual/`.
+
+## 5. Defect Identification and Retesting
+
+The development and review process identified several issues requiring correction.
+
+| Issue | Corrective action | Verification |
+|---|---|---|
+| Duplicate closing HTML tag | Corrected the English hero fallback markup. | Source inspection |
+| Incorrect requirements hierarchy | Corrected FR, US and AC relationships. | Documentation validation |
+| Outdated project descriptions and status labels | Updated content according to available project evidence. | Source and content inspection |
+| Historical responsive layout issues | Improved responsive layout and navigation behavior. | Automated browser regression testing |
+| Historical contrast issues | Improved the text and background color combinations. | Static contrast testing |
+| Outdated portrait caption during production testing | Repeated testing in an incognito browser session. | Correct caption displayed in all three languages |
+| Runtime errors in the regular browser session | Repeated console verification in an incognito session. | No red console errors visible during retesting |
+
+Browser caching and browser extensions were considered possible contributing factors to the production issues. However, the exact root cause was not independently confirmed.
+
+The two initial production failures were retained in the test records to preserve an accurate testing history. Neither failure was reproduced during the subsequent incognito retest.
+
+Historical defects and earlier test results remain available in `docs/evidence/historical/`.
+
+## 6. Security, Privacy and Dependability
+
+The website uses a static architecture without authentication, user registration, database storage or server-side forms.
+
+The following security and privacy measures were implemented and reviewed:
+
+- Removal of metadata from the personal portrait.
+- Use of approved public contact information.
+- Validation of supported language values.
+- Graceful handling of local storage exceptions.
+- Local hosting of website image and script resources.
+- Use of HTTPS for the production website.
+- Separation of website source files from academic documentation and hosting credentials.
+- Privacy information available in all three supported languages.
+
+The automated browser checks observed no cookies or external resource requests in the tested local environment.
+
+Authentication and server-side input validation tests were not applicable because these features were not implemented.
+
+The security checks were limited to the documented source inspection and executed test scenarios. They do not constitute a comprehensive security audit.
+
+## 7. Deployment Verification
+
+The final website was published using InfinityFree free hosting.
+
+Production verification included desktop and smartphone access, language switching, image rendering, navigation and browser console inspection.
+
+The published website was successfully accessed through HTTPS.
+
+An incognito browser retest confirmed that the correct portrait caption was displayed in all three languages and that no red console errors were visible.
+
+Detailed deployment information is available in `docs/06_deployment.md`.
+
+## 8. Testing Results Summary
+
+| Test category | Executed | PASS | FAIL |
+|---|---:|---:|---:|
+| Automated browser testing | 16 | 16 | 0 |
+| Static source and security checks | 4 | 4 | 0 |
+| Manual testing | 10 | 10 | 0 |
+| Deployment testing and retesting | 4 | 2 | 2 |
+| Total | 34 | 32 | 2 |
+
+The overall recorded pass rate was 94.12%.
+
+Both initial deployment failures were not reproduced during subsequent retesting.
+
+All executed test records are maintained in `docs/tests.csv`, with references to acceptance criteria, actual observations, supporting evidence and corrective actions where applicable.
+
+## 9. Testing Evidence
+
+The collected manual and deployment evidence includes:
+
+- `hosted_desktop_kk.png`
+- `hosted_desktop_ru.png`
+- `hosted_desktop_en.png`
+- `mobile_kk.jpeg`
+- `mobile_ru.jpeg`
+- `mobile_en.jpeg`
+- `mobile_portrait.jpeg`
+- `mobile_menu.jpeg`
+- `mobile_education.jpeg`
+- `mobile_education_expanded.jpeg`
+- `desktop_projects.png`
+- `desktop_activities.png`
+- `desktop_email.png`
+- `keyboard_focus.png`
+- `console_before_retest.png`
+- `console_after_retest.png`
+
+These files are available in `docs/evidence/manual/`.
+
+## 10. Known Testing Limitations
+
+- Full WCAG accessibility compliance has not been independently certified.
+- Comprehensive keyboard interaction and screen reader testing were not completed.
+- Independent native-speaker proofreading was not conducted.
+- Informational browser DevTools issues were not investigated separately.
+- A comprehensive security audit was outside the scope of the project.
+- Long-term hosting availability depends on the free hosting provider.
+
+## 11. Conclusion
+
+The testing process evaluated the functional behavior, multilingual support, responsive design, privacy measures and deployment readiness of the personal portfolio website.
+
+A combination of automated and manual testing provided traceable evidence of the implemented functionality. The independent participant reported successful operation of the tested features, while production retesting demonstrated that the two initially observed issues were not reproduced.
+
+The website was successfully published through InfinityFree, and its updated source code was committed to the public GitHub repository. The documented testing results support the project's readiness for academic submission within the stated verification scope.

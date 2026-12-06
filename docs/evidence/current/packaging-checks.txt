@@ -1,0 +1,8 @@
+Document refresh: 6 December 2026
+PASS: all five required submission files exist and are nonempty.
+PASS: report 37 pages, AI evidence 20 pages, presentation 7 slides.
+PASS: reflection verbatim and all available AI source lines preserved (documented citation-glyph substitutions only).
+PASS: requirements 9 FR / 7 NFR / 10 US / 13 AC; tests 34 records / 32 PASS / 2 initial FAIL.
+PASS: PDF text within safe bounds; PPTX structural, font, heading and notes checks.
+PASS: src and 02_Source.txt/04_Demo.txt unchanged from start of this document refresh.
+These are document checks, not newly executed website tests. Final documentation commit, final SHA/tag and form submission remain.

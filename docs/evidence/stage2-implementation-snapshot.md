@@ -1,54 +1,13 @@
-# Evidence — Stage 2: Website implementation (first usable snapshot)
+# First usable implementation evidence
 
-Date: 2026-12-05
-Prompt: Stage 2 implementation instruction (verbatim excerpt preserved below).
-Status: first usable implementation, **not yet deployed, no tests claimed as passed**.
+Recovered from the existing local Git checkout, not by overwriting current code.
 
-## Exact prompt (verbatim, abridged only by repetition of headings)
+- Commit: 8697f9f02e73e26f689370a8b5b6b05c460a01d9
+- Commit timestamp: 5 December 2026, 05:51:32 UTC (10:51:32 UTC+5).
+- This is the first commit adding src/index.html in the available local history. Its exact src/ tree is archived in first-implementation-src.zip. This establishes the first committed implementation; an earlier uncommitted platform preview cannot be excluded.
+- Archive SHA-256: fcfcb0f04733937d6ffcbe43e12b14d639ddc3e22a5121e112f6b73aba2383a9
+- Exact available implementation prompt: initial-implementation-prompt.txt, recovered from ChatGPT turn 73bde463-683b-402d-aef6-2977a4f61325. It was prepared for Bolt; exact submission cannot be independently proved.
+- Complete available pasted implementation and continuation responses: ai/exchange-02.md.
+- The original abridged snapshot is retained under historical/ and is not presented as an exact prompt.
 
-"Proceed with Stage 2: Website Implementation. […] Build a fully functional,
-original multilingual personal portfolio for Altynbekova Aruzhan, an
-Information Systems student at KBTU." — followed by: creative direction
-(cream #F5F1E8, ink #171717, green #B5CC8E, secondary neutral #D9D2C5,
-editorial style, reduced-motion support), required hero ("Where technology
-meets creativity."), eight required sections with the five named projects
-(Smart Campus Room Checker, AutoShop, Favorites Navigator, Lucy Bloom,
-Valerie), mandatory automation test attributes (`data-testid="lang-kk|ru|en"`,
-`data-testid="menu"`, `data-section="…"×8`), technical requirements (files in
-src/, vanilla JS, InfinityFree-compatible, relative paths, UTF-8, a11y, no
-private data), the instruction to save this evidence snapshot, and the rule
-"**Do not claim tests have passed unless they were actually executed. Do not
-fabricate teacher approval or deployment results.**"
-
-## Snapshot contents at this stage
-
-- `src/index.html` — semantic single page, 8 sections with `data-section`,
-  testids on language buttons and menu, skip link, UTF-8 + viewport.
-- `src/css/styles.css` — editorial design system: palette tokens, serif
-  display type, asymmetric grids, CSS-only card media, reduced-motion support.
-- `src/js/i18n.js` — full kk/ru/en dictionaries (78 keys each), no leaks.
-- `src/js/main.js` — language switching with `document.documentElement.lang`
-  update and guarded localStorage, mobile menu, scroll-spy, reveal observer.
-- `src/assets/favicon.svg` — original SVG mark.
-- `vite.config.mjs`, `package.json` — dev-only preview tooling (Vite as
-  devDependency; the site itself has no runtime dependencies).
-
-## Checks actually executed on 2026-12-05
-
-1. `npm install` — installed dev tooling (exit 0).
-2. `npm run build` (Vite) — built successfully, exit 0; first pass surfaced
-   that plain `<script src>` is not bundled, fixed by switching to
-   `type="module"`.
-3. Node syntax check on both JS files — OK.
-4. Node structural check — PASS line recorded:
-   "ALL CHECKS PASS: 78 unique i18n keys present in kk, ru and en; testids,
-   sections, charset, viewport, reduced-motion OK".
-5. Manual fix recorded: two corrupted Kazakh strings in i18n.js were found
-   (a stray Chinese character and a truncated word) and corrected.
-6. Diagnostics snapshot — no errors detected after implementation.
-
-## Not done / not claimed
-
-- No browser-based manual testing (no browser in this environment).
-- Not deployed; no live URL; no teacher approval.
-- Formal test round for `docs/tests.csv` happens in the quality stage.
+The archive is historical implementation evidence, not a current release or fresh test result. The final submission uses the current Downloads/tsis01-24B031630 working documentation and implementation commit e353dc8cd33165012187294532166b103087ab1e.

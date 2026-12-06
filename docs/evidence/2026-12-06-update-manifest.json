@@ -1,0 +1,29 @@
+{
+  "base_commit": "237dad2382859dc5ab50d3f73b1069789b773fa1",
+  "repository": "https://github.com/Altynbekoova/tsis01-24B031630",
+  "date": "2026-12-06",
+  "changed_or_added_files": [
+    "LICENSES.md",
+    "README.md",
+    "docs/02_content_privacy.md",
+    "docs/asset-manifest.json",
+    "docs/evidence/2026-12-06-checks.md",
+    "docs/evidence/2026-12-06-static-checks.txt",
+    "docs/evidence/2026-12-06-update.md",
+    "scripts/verify-static.mjs",
+    "src/assets/LUCIDE-LICENSE.txt",
+    "src/assets/projects/autoshop-catalogue.png",
+    "src/assets/projects/autoshop-product.png",
+    "src/assets/projects/lucy-bloom-closeup.jpg",
+    "src/assets/projects/lucy-bloom-woodland.jpg",
+    "src/assets/projects/smart-campus.png",
+    "src/assets/projects/valerie-portrait.jpg",
+    "src/assets/projects/valerie-street.jpg",
+    "src/css/styles.css",
+    "src/index.html",
+    "src/js/i18n.js",
+    "src/js/main.js"
+  ],
+  "git_history": "Original checkout untouched. ZIP excludes .git; copy changes into existing repository to retain history.",
+  "deployment": "Not performed"
+}

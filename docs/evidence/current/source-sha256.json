@@ -1,0 +1,20 @@
+{
+  "src/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/assets/LUCIDE-LICENSE.txt": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+  "src/assets/favicon.svg": "37cd5ac9d0ff199f72814db87d4b0078cfaed6909a2f233667162b216f16f4e6",
+  "src/assets/portrait.jpg": "20fe5ce7f1ee753c522dc1542dd95ac9b46dfa548c83873485b3a8e7287600a7",
+  "src/assets/projects/autoshop-catalogue.png": "234313c645d8ef6f362448e26f704a6b6badc7b3b7467a00e99ae464c23f8b3f",
+  "src/assets/projects/autoshop-product.png": "b3b6f2a5d3bcf8d2952365f2739839c3e11f8e1590f259abccae20f29655cc0c",
+  "src/assets/projects/favorites-collection.png": "10749c80cc88d8b21d88c5c5b5a997a61aee3acb94755e1c9a74567fd242faea",
+  "src/assets/projects/favorites-featured.png": "a0b1655016b8654db03048ee5a5b84aa7d8f4abe0cb52fce643f782324521dba",
+  "src/assets/projects/lucy-bloom-closeup.jpg": "da6acd9d952a3b809d510dc6ed8dd20f85e8f93cfcdbf0b4f2b82d758f4f1e8e",
+  "src/assets/projects/lucy-bloom-woodland.jpg": "2bc51c55f880565b9139d045e85c966b9a83a1dda8e1875f5f43b2697de7e87f",
+  "src/assets/projects/music-player.png": "6ac38be687a6d557e6ecfefa9e71c459daf37a0d146af879d7c03d3da7ecc232",
+  "src/assets/projects/smart-campus.png": "efe005be08d6b29fd2fe145301ba2ea2a3a18c5d5ade5084fe8616bc80265164",
+  "src/assets/projects/valerie-portrait.jpg": "7d5276e6f7b50e53237211be563b107a41146051f9c6c9ab3b5f1ff43155e99a",
+  "src/assets/projects/valerie-street.jpg": "996de9c9460bfd9fa16eef58221122fef03490c09ab039833174915f415eb9ec",
+  "src/css/styles.css": "ba7f0882a454b7d872e8d7f2f7dfaf69fb4250dec087d7214acbed7f789f1f3d",
+  "src/index.html": "e03dfc9d8ac2ab106bc23ca238285e5d1430edb183d5dd5c0a4f7567bc6f02a2",
+  "src/js/i18n.js": "1db48ec94a1a6290eac9ed99f151fe58d95afa7825982826a65f5bda886b0583",
+  "src/js/main.js": "9c2f955c021677b20385f766f03fe8e8e693a409dae8f79961d8d634b1c36274"
+}
