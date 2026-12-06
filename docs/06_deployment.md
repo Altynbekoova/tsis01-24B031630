@@ -95,9 +95,9 @@ The website uses local storage to remember the selected language preference.
 
 **Source code commit:** e353dc8cd33165012187294532166b103087ab1e
 
-**Target release tag:** v1.0
+**Release tag:** v1.0
 
-The final release tag will be created after completing and reviewing the submission documentation.
+The completed submission is identified by release tag v1.0. Its full commit SHA is provided in the submission form.
 
 ## 9. Conclusion
 

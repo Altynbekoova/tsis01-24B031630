@@ -17,7 +17,7 @@
 
 - **Live website:** https://aruzhan-portfolio.nfy.fyi/
 - **GitHub repository:** https://github.com/Altynbekoova/tsis01-24B031630
-- **Target release tag:** v1.0 (not yet created; final SHA follows the documentation commit)
+- **Release tag:** v1.0 (final commit SHA is provided in the submission form)
 
 ## Project Overview
 

@@ -1,6 +1,6 @@
 # Design - deployed implementation
 
-Updated 6 December 2026. This describes the current code, not a future design. The static website was deployed on InfinityFree on 6 December 2026 at https://aruzhan-portfolio.nfy.fyi/. The implementation commit is e353dc8cd33165012187294532166b103087ab1e; the final documentation release SHA will be recorded after committing the completed documents.
+Updated 6 December 2026. This describes the current code, not a future design. The static website was deployed on InfinityFree on 6 December 2026 at https://aruzhan-portfolio.nfy.fyi/. The implementation commit is e353dc8cd33165012187294532166b103087ab1e; the final release is identified by tag v1.0, with its full commit SHA provided in the submission form.
 
 ## Sitemap and wireframes
 
